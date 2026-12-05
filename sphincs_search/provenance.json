@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "retrieved_utc": "2026-12-05",
+  "mathematical_sources": [
+    {
+      "name": "costs.sage",
+      "revision": "00d4244949b27dd5e419d988037f55918b8aa7a6",
+      "url": "https://raw.githubusercontent.com/nconsigny/EVM-SPHINCs-Parameters/00d4244949b27dd5e419d988037f55918b8aa7a6/costs.sage",
+      "sha256": "07c94043028d46c9f08f014fed51f01b9cc6c44c7ce547d75e5b64b5dab40f27"
+    },
+    {
+      "name": "security.sage",
+      "revision": "00d4244949b27dd5e419d988037f55918b8aa7a6",
+      "url": "https://raw.githubusercontent.com/nconsigny/EVM-SPHINCs-Parameters/00d4244949b27dd5e419d988037f55918b8aa7a6/security.sage",
+      "sha256": "1f547a3060c63a0fdcbde4aa4a136a20f8d911c563ab0d852cec202850e38852"
+    },
+    {
+      "name": "octopus_pmf.py",
+      "revision": "00d4244949b27dd5e419d988037f55918b8aa7a6",
+      "url": "https://raw.githubusercontent.com/nconsigny/EVM-SPHINCs-Parameters/00d4244949b27dd5e419d988037f55918b8aa7a6/octopus_pmf.py",
+      "sha256": "457ff071c3099042a952be648ed608f6da526829e58e50f9d2cf2588de1f1def"
+    },
+    {
+      "name": "PR #132 arithmetic and predicate fixture",
+      "revision": "342b6ea46752a5b009135c5d92855992d29bd800",
+      "url": "https://raw.githubusercontent.com/MuncleUscles/post-quantum-signatures/342b6ea46752a5b009135c5d92855992d29bd800/research/artifacts/single-tree-verification-boundary.json",
+      "sha256": "70cf87307e3e7cbebac3f70728f48fdcb16316aab725782107c438c8e3ecd7fd"
+    },
+    {
+      "name": "PR #134 arithmetic and predicate fixture",
+      "revision": "ce9a6d1de2a9f2f0a3aa69e18f72fb70bef94e2e",
+      "url": "https://raw.githubusercontent.com/MuncleUscles/post-quantum-signatures/ce9a6d1de2a9f2f0a3aa69e18f72fb70bef94e2e/research/artifacts/pors-fp-query-frontier.json",
+      "sha256": "dd5722d396c04bdce0f482559fa1f913f6fedd93002ec1c471fe5e00dc135536"
+    }
+  ],
+  "context_snapshots": [
+    {
+      "name":"track README.md",
+      "revision":"cd60d8463be7f137ed5f373aaf05f3295b090c6c",
+      "url":"https://raw.githubusercontent.com/MuncleUscles/post-quantum-signatures/cd60d8463be7f137ed5f373aaf05f3295b090c6c/README.md",
+      "sha256":"440b83c993610d70b561196972689607908477c31fe772411543cb21b65669b5"
+    },
+    {
+      "name":"track AGENTS.md",
+      "revision":"cd60d8463be7f137ed5f373aaf05f3295b090c6c",
+      "url":"https://raw.githubusercontent.com/MuncleUscles/post-quantum-signatures/cd60d8463be7f137ed5f373aaf05f3295b090c6c/AGENTS.md",
+      "sha256":"61338fd319d2519568d532ea3d83deff1886833c2176ce194e7f8990ba7e546c"
+    },
+    {
+      "name":"Ethereum research discussion JSON snapshot",
+      "revision":null,
+      "url":"https://ethresear.ch/t/25165.json",
+      "sha256":"2734083a646029812015dbc7919ab50c4fda833e1fef831b27dd99bf2f3ac508"
+    },
+    {
+      "name":"pnp progress snapshot",
+      "revision":null,
+      "url":"https://pnp.fun/ethereum-pq/progress.json",
+      "sha256":"38743b8b6371308b66f0b3c4bf43fed61ac31ca16e8caafb64cb0da9866a726d"
+    }
+  ]
+}

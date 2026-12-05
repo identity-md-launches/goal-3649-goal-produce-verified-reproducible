@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "pr134-pors-q16",
+      "parameters": {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":9,"a":13,"z":0,"w":16,"l":32,"S_wn":356,"mmax":83,"q_s":65536},
+      "tuple": [2920,369,154499,9352009,65536],
+      "components": {"randomness_bytes":32,"fts_bytes":1472,"hypertree_bytes":1416,"fts_verify_hashes":92,"hypertree_verify_hashes":276,"message_verify_hashes":1,"hypertree_fixed_signing_hashes":4210686,"wots_attempts_per_layer":2136767,"fts_signing_hashes":867789},
+      "study_verifier_hashes": 369,
+      "wots_words": 159251067449934267897542830740320,
+      "octopus_favorable_subsets": 548413957504506183422573325328384,
+      "octopus_attempts": 323303
+    },
+    {
+      "id": "pr132-fors-c-q16",
+      "parameters": {"scheme":"W+C_F+C","n":16,"h":13,"d":1,"k":10,"a":16,"z":16,"w":16,"l":32,"S_wn":335,"q_s":65536},
+      "tuple": [3204,316,148750,6170357,65536],
+      "components": {"randomness_bytes":32,"fts_bytes":2448,"hypertree_bytes":724,"fts_verify_hashes":154,"hypertree_verify_hashes":160,"message_verify_hashes":1,"hypertree_fixed_signing_hashes":4210687,"wots_attempts_per_layer":59134,"fts_signing_hashes":1900536},
+      "study_verifier_hashes": 315,
+      "wots_words": 5754494443809291705371926946929632,
+      "octopus_favorable_subsets": null,
+      "octopus_attempts": null
+    },
+    {
+      "id": "pr134-pors-q20",
+      "parameters": {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":8,"a":16,"z":0,"w":16,"l":32,"S_wn":354,"mmax":95,"q_s":1048576},
+      "tuple": [3096,384,160228,9470293,1048576],
+      "components": {"randomness_bytes":32,"fts_bytes":1648,"hypertree_bytes":1416,"fts_verify_hashes":103,"hypertree_verify_hashes":280,"message_verify_hashes":1,"hypertree_fixed_signing_hashes":4210686,"wots_attempts_per_layer":1459524,"fts_signing_hashes":2340559},
+      "study_verifier_hashes": 384,
+      "wots_words": 233146130913814356175651347243200,
+      "octopus_favorable_subsets": 368856360913341826384007936050397184,
+      "octopus_attempts": 383848
+    }
+  ]
+}
