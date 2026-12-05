@@ -1,0 +1,838 @@
+{
+  "counts": {
+    "accepted": 115683,
+    "enumerated": 4181276,
+    "errors": 0,
+    "evaluated": 2761220,
+    "partition_assigned": 4181276,
+    "pruned_invalid_domain": 0,
+    "pruned_signer_lower_bound": 1420056,
+    "rejected_box": 2645537,
+    "unresolved": 0
+  },
+  "error_details": [],
+  "improvements": {
+    "1048576": true,
+    "65536": true
+  },
+  "minima": {
+    "1048576": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 38,
+            "ceil_word_space": 3740434344477351388916475705363381856681,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 37,
+            "floor_word_space": 340039485861577398992406882305761986971,
+            "radix": 11
+          },
+          "fts_bytes": 1632,
+          "fts_signing_hashes": 6202507,
+          "fts_verify_hashes": 102,
+          "hypertree_bytes": 1608,
+          "hypertree_fixed_signing_hashes": 3440638,
+          "hypertree_verify_hashes": 254,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 86,
+            "fors_c_weighted_gas": 381286278,
+            "pors_weighted_gas": 422629986,
+            "step": 10
+          },
+          "octopus_attempts": 348742,
+          "octopus_favorable_subsets": 39859018336816243016297374168645632,
+          "octopus_total_subsets": 13900493762695228481581483151316813611008,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 357,
+          "wots_attempts_per_layer": 149384,
+          "wots_search_hashes": 298768,
+          "wots_words": 25039105984740936432779012634259236
+        },
+        "parameters": {
+          "S_wn": 267,
+          "a": 18,
+          "d": 2,
+          "h": 24,
+          "k": 7,
+          "l": 38,
+          "mmax": 95,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_P+FP",
+          "w": 11,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "8.316267356157582066107360084936984771544400349219410591633954901421118158111409918828285104311445573E-40",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "8.316267356157582544930150420307945686905056604405093596143764476054056675316428712480379497891479780E-40",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          3272,
+          357,
+          157800,
+          9941913,
+          1048576
+        ],
+        "within_box": true
+      },
+      "closest": {
+        "evaluation": {
+          "caps": {
+            "predicate": true,
+            "signing": true,
+            "verifier": true
+          },
+          "components": {
+            "chain_length_audit": {
+              "ceil_chains": 43,
+              "ceil_word_space": 680564733841876926926749214863536422912,
+              "digest_bytes": 16,
+              "digest_word_space": 340282366920938463463374607431768211456,
+              "floor_chains": 42,
+              "floor_word_space": 85070591730234615865843651857942052864,
+              "radix": 8
+            },
+            "fts_bytes": 1616,
+            "fts_signing_hashes": 998031,
+            "fts_verify_hashes": 101,
+            "hypertree_bytes": 1800,
+            "hypertree_fixed_signing_hashes": 5668862,
+            "hypertree_verify_hashes": 196,
+            "ledger_hash_adjustment": 0,
+            "message_verify_hashes": 1,
+            "mmax_chooser": {
+              "fallback": false,
+              "first_m": 90,
+              "fors_c_weighted_gas": 370643892,
+              "pors_weighted_gas": 397807518,
+              "step": 3
+            },
+            "octopus_attempts": 277832,
+            "octopus_favorable_subsets": 326821890900201289947108204322242560,
+            "octopus_total_subsets": 90801489931839956755924649077045739929600,
+            "randomness_bytes": 32,
+            "study_verifier_hashes": 298,
+            "wots_attempts_per_layer": 1338091,
+            "wots_search_hashes": 2676182,
+            "wots_words": 508609078735834384550839196330640
+          },
+          "parameters": {
+            "S_wn": 218,
+            "a": 14,
+            "d": 2,
+            "h": 26,
+            "k": 9,
+            "l": 43,
+            "mmax": 92,
+            "n": 16,
+            "q_s": 1048576,
+            "scheme": "W+C_P+FP",
+            "w": 8,
+            "z": 0
+          },
+          "security": {
+            "literal": {
+              "lower": "9.943754875450663764607049401246751225573194666823163009619706726944530475888180667984676532123735638E-41",
+              "precision_digits": 100,
+              "tail_upper": "2.266351103753519013328571790564047314838598139710119741403506929694006296663961396551661907054843824E-58",
+              "terms": 20,
+              "upper": "9.943754875450663787270560438781941358858912572463636158005688124045727889923249964924739498763871062E-41",
+              "verdict": "pass"
+            },
+            "literal_model": "clipped_hypergeometric",
+            "track": null,
+            "track_model": null,
+            "verdict": "pass"
+          },
+          "tuple": [
+            3448,
+            298,
+            149158,
+            9343075,
+            1048576
+          ],
+          "within_box": true
+        },
+        "relative_gap": {
+          "denominator": 1954,
+          "numerator": -135
+        }
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 1616,
+          "fts_signing_hashes": 998031,
+          "fts_verify_hashes": 101,
+          "hypertree_bytes": 1800,
+          "hypertree_fixed_signing_hashes": 5668862,
+          "hypertree_verify_hashes": 196,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 90,
+            "fors_c_weighted_gas": 370643892,
+            "pors_weighted_gas": 397807518,
+            "step": 3
+          },
+          "octopus_attempts": 277832,
+          "octopus_favorable_subsets": 326821890900201289947108204322242560,
+          "octopus_total_subsets": 90801489931839956755924649077045739929600,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 298,
+          "wots_attempts_per_layer": 1338091,
+          "wots_search_hashes": 2676182,
+          "wots_words": 508609078735834384550839196330640
+        },
+        "parameters": {
+          "S_wn": 218,
+          "a": 14,
+          "d": 2,
+          "h": 26,
+          "k": 9,
+          "l": 43,
+          "mmax": 92,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "9.943754875450663764607049401246751225573194666823163009619706726944530475888180667984676532123735638E-41",
+            "precision_digits": 100,
+            "tail_upper": "2.266351103753519013328571790564047314838598139710119741403506929694006296663961396551661907054843824E-58",
+            "terms": 20,
+            "upper": "9.943754875450663787270560438781941358858912572463636158005688124045727889923249964924739498763871062E-41",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          3448,
+          298,
+          149158,
+          9343075,
+          1048576
+        ],
+        "within_box": true
+      }
+    },
+    "65536": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 2032,
+          "fts_signing_hashes": 4289137,
+          "fts_verify_hashes": 127,
+          "hypertree_bytes": 916,
+          "hypertree_fixed_signing_hashes": 5668863,
+          "hypertree_verify_hashes": 111,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 114,
+            "fors_c_weighted_gas": 386527074,
+            "pors_weighted_gas": 426468780,
+            "step": 5
+          },
+          "octopus_attempts": 375097,
+          "octopus_favorable_subsets": 32497708478716516262133498433013263338962944,
+          "octopus_total_subsets": 12189773472376794717912264438305398978561985085440,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 239,
+          "wots_attempts_per_layer": 39696,
+          "wots_search_hashes": 39696,
+          "wots_words": 17144737830330203553126801087441600
+        },
+        "parameters": {
+          "S_wn": 206,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": 118,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "1.727714742147343396770761566641898995783021152526300515431411749068428255737048244497337429881677496E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "1.727714742147343408060057474262438563742333439933170998219515465375086038239235102542215871129839225E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          2980,
+          239,
+          130212,
+          9997696,
+          65536
+        ],
+        "within_box": true
+      },
+      "closest": {
+        "evaluation": {
+          "caps": {
+            "predicate": true,
+            "signing": true,
+            "verifier": true
+          },
+          "components": {
+            "chain_length_audit": {
+              "ceil_chains": 43,
+              "ceil_word_space": 680564733841876926926749214863536422912,
+              "digest_bytes": 16,
+              "digest_word_space": 340282366920938463463374607431768211456,
+              "floor_chains": 42,
+              "floor_word_space": 85070591730234615865843651857942052864,
+              "radix": 8
+            },
+            "fts_bytes": 2032,
+            "fts_signing_hashes": 4289137,
+            "fts_verify_hashes": 127,
+            "hypertree_bytes": 916,
+            "hypertree_fixed_signing_hashes": 5668863,
+            "hypertree_verify_hashes": 111,
+            "ledger_hash_adjustment": 0,
+            "message_verify_hashes": 1,
+            "mmax_chooser": {
+              "fallback": false,
+              "first_m": 114,
+              "fors_c_weighted_gas": 386527074,
+              "pors_weighted_gas": 426468780,
+              "step": 5
+            },
+            "octopus_attempts": 375097,
+            "octopus_favorable_subsets": 32497708478716516262133498433013263338962944,
+            "octopus_total_subsets": 12189773472376794717912264438305398978561985085440,
+            "randomness_bytes": 32,
+            "study_verifier_hashes": 239,
+            "wots_attempts_per_layer": 39696,
+            "wots_search_hashes": 39696,
+            "wots_words": 17144737830330203553126801087441600
+          },
+          "parameters": {
+            "S_wn": 206,
+            "a": 17,
+            "d": 1,
+            "h": 14,
+            "k": 9,
+            "l": 43,
+            "mmax": 118,
+            "n": 16,
+            "q_s": 65536,
+            "scheme": "W+C_P+FP",
+            "w": 8,
+            "z": 0
+          },
+          "security": {
+            "literal": {
+              "lower": "1.727714742147343396770761566641898995783021152526300515431411749068428255737048244497337429881677496E-39",
+              "precision_digits": 100,
+              "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+              "terms": 66,
+              "upper": "1.727714742147343408060057474262438563742333439933170998219515465375086038239235102542215871129839225E-39",
+              "verdict": "pass"
+            },
+            "literal_model": "clipped_hypergeometric",
+            "track": null,
+            "track_model": null,
+            "verdict": "pass"
+          },
+          "tuple": [
+            2980,
+            239,
+            130212,
+            9997696,
+            65536
+          ],
+          "within_box": true
+        },
+        "relative_gap": {
+          "denominator": 74375,
+          "numerator": -9269
+        }
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 2032,
+          "fts_signing_hashes": 4289137,
+          "fts_verify_hashes": 127,
+          "hypertree_bytes": 916,
+          "hypertree_fixed_signing_hashes": 5668863,
+          "hypertree_verify_hashes": 111,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 114,
+            "fors_c_weighted_gas": 386527074,
+            "pors_weighted_gas": 426468780,
+            "step": 5
+          },
+          "octopus_attempts": 375097,
+          "octopus_favorable_subsets": 32497708478716516262133498433013263338962944,
+          "octopus_total_subsets": 12189773472376794717912264438305398978561985085440,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 239,
+          "wots_attempts_per_layer": 39696,
+          "wots_search_hashes": 39696,
+          "wots_words": 17144737830330203553126801087441600
+        },
+        "parameters": {
+          "S_wn": 206,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": 118,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "1.727714742147343396770761566641898995783021152526300515431411749068428255737048244497337429881677496E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "1.727714742147343408060057474262438563742333439933170998219515465375086038239235102542215871129839225E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          2980,
+          239,
+          130212,
+          9997696,
+          65536
+        ],
+        "within_box": true
+      }
+    }
+  },
+  "partition": {
+    "complete": true,
+    "count": 1,
+    "index": 0,
+    "whole_manifest_complete": true
+  },
+  "pors_minima": {
+    "1048576": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 38,
+            "ceil_word_space": 3740434344477351388916475705363381856681,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 37,
+            "floor_word_space": 340039485861577398992406882305761986971,
+            "radix": 11
+          },
+          "fts_bytes": 1632,
+          "fts_signing_hashes": 6202507,
+          "fts_verify_hashes": 102,
+          "hypertree_bytes": 1608,
+          "hypertree_fixed_signing_hashes": 3440638,
+          "hypertree_verify_hashes": 254,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 86,
+            "fors_c_weighted_gas": 381286278,
+            "pors_weighted_gas": 422629986,
+            "step": 10
+          },
+          "octopus_attempts": 348742,
+          "octopus_favorable_subsets": 39859018336816243016297374168645632,
+          "octopus_total_subsets": 13900493762695228481581483151316813611008,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 357,
+          "wots_attempts_per_layer": 149384,
+          "wots_search_hashes": 298768,
+          "wots_words": 25039105984740936432779012634259236
+        },
+        "parameters": {
+          "S_wn": 267,
+          "a": 18,
+          "d": 2,
+          "h": 24,
+          "k": 7,
+          "l": 38,
+          "mmax": 95,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_P+FP",
+          "w": 11,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "8.316267356157582066107360084936984771544400349219410591633954901421118158111409918828285104311445573E-40",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "8.316267356157582544930150420307945686905056604405093596143764476054056675316428712480379497891479780E-40",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          3272,
+          357,
+          157800,
+          9941913,
+          1048576
+        ],
+        "within_box": true
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 1616,
+          "fts_signing_hashes": 998031,
+          "fts_verify_hashes": 101,
+          "hypertree_bytes": 1800,
+          "hypertree_fixed_signing_hashes": 5668862,
+          "hypertree_verify_hashes": 196,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 90,
+            "fors_c_weighted_gas": 370643892,
+            "pors_weighted_gas": 397807518,
+            "step": 3
+          },
+          "octopus_attempts": 277832,
+          "octopus_favorable_subsets": 326821890900201289947108204322242560,
+          "octopus_total_subsets": 90801489931839956755924649077045739929600,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 298,
+          "wots_attempts_per_layer": 1338091,
+          "wots_search_hashes": 2676182,
+          "wots_words": 508609078735834384550839196330640
+        },
+        "parameters": {
+          "S_wn": 218,
+          "a": 14,
+          "d": 2,
+          "h": 26,
+          "k": 9,
+          "l": 43,
+          "mmax": 92,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "9.943754875450663764607049401246751225573194666823163009619706726944530475888180667984676532123735638E-41",
+            "precision_digits": 100,
+            "tail_upper": "2.266351103753519013328571790564047314838598139710119741403506929694006296663961396551661907054843824E-58",
+            "terms": 20,
+            "upper": "9.943754875450663787270560438781941358858912572463636158005688124045727889923249964924739498763871062E-41",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          3448,
+          298,
+          149158,
+          9343075,
+          1048576
+        ],
+        "within_box": true
+      }
+    },
+    "65536": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 2032,
+          "fts_signing_hashes": 4289137,
+          "fts_verify_hashes": 127,
+          "hypertree_bytes": 916,
+          "hypertree_fixed_signing_hashes": 5668863,
+          "hypertree_verify_hashes": 111,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 114,
+            "fors_c_weighted_gas": 386527074,
+            "pors_weighted_gas": 426468780,
+            "step": 5
+          },
+          "octopus_attempts": 375097,
+          "octopus_favorable_subsets": 32497708478716516262133498433013263338962944,
+          "octopus_total_subsets": 12189773472376794717912264438305398978561985085440,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 239,
+          "wots_attempts_per_layer": 39696,
+          "wots_search_hashes": 39696,
+          "wots_words": 17144737830330203553126801087441600
+        },
+        "parameters": {
+          "S_wn": 206,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": 118,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "1.727714742147343396770761566641898995783021152526300515431411749068428255737048244497337429881677496E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "1.727714742147343408060057474262438563742333439933170998219515465375086038239235102542215871129839225E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          2980,
+          239,
+          130212,
+          9997696,
+          65536
+        ],
+        "within_box": true
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 2032,
+          "fts_signing_hashes": 4289137,
+          "fts_verify_hashes": 127,
+          "hypertree_bytes": 916,
+          "hypertree_fixed_signing_hashes": 5668863,
+          "hypertree_verify_hashes": 111,
+          "ledger_hash_adjustment": 0,
+          "message_verify_hashes": 1,
+          "mmax_chooser": {
+            "fallback": false,
+            "first_m": 114,
+            "fors_c_weighted_gas": 386527074,
+            "pors_weighted_gas": 426468780,
+            "step": 5
+          },
+          "octopus_attempts": 375097,
+          "octopus_favorable_subsets": 32497708478716516262133498433013263338962944,
+          "octopus_total_subsets": 12189773472376794717912264438305398978561985085440,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 239,
+          "wots_attempts_per_layer": 39696,
+          "wots_search_hashes": 39696,
+          "wots_words": 17144737830330203553126801087441600
+        },
+        "parameters": {
+          "S_wn": 206,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": 118,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_P+FP",
+          "w": 8,
+          "z": 0
+        },
+        "security": {
+          "literal": {
+            "lower": "1.727714742147343396770761566641898995783021152526300515431411749068428255737048244497337429881677496E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "1.727714742147343408060057474262438563742333439933170998219515465375086038239235102542215871129839225E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "clipped_hypergeometric",
+          "track": null,
+          "track_model": null,
+          "verdict": "pass"
+        },
+        "tuple": [
+          2980,
+          239,
+          130212,
+          9997696,
+          65536
+        ],
+        "within_box": true
+      }
+    }
+  },
+  "q_verdicts": {
+    "1048576": "NEW RECORD",
+    "65536": "NEW RECORD"
+  },
+  "rejected_by_gate_nonexclusive": {
+    "predicate": 1703024,
+    "signing": 1530056,
+    "verifier": 1120882
+  },
+  "thresholds": {
+    "1048576": {
+      "bytes": 3096,
+      "gas": 160228
+    },
+    "65536": {
+      "bytes": 2920,
+      "gas": 148750
+    }
+  },
+  "verdict": "NEW RECORD"
+}

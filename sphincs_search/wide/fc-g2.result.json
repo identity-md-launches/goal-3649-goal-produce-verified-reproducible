@@ -1,0 +1,707 @@
+{
+  "commands": {
+    "search": {
+      "command": "python3 -B sphincs_search/search.py search --input sphincs_search/wide/fc-g2.json --output test/scratch/fc-g2.search.json",
+      "exit_code": 0,
+      "wall_time_seconds": 47.15
+    },
+    "selftest": {
+      "command": "python3 -B sphincs_search/search.py selftest",
+      "exit_code": 0
+    }
+  },
+  "counts": {
+    "accepted": 77506,
+    "enumerated": 3455600,
+    "errors": 0,
+    "evaluated": 2282000,
+    "partition_assigned": 3455600,
+    "pruned_invalid_domain": 0,
+    "pruned_signer_lower_bound": 1173600,
+    "rejected_box": 2204494,
+    "unresolved": 0
+  },
+  "error_details": [],
+  "gates": {
+    "complete": "pass",
+    "rows": "pass",
+    "selftest": "pass"
+  },
+  "improvements": {
+    "1048576": true,
+    "65536": true
+  },
+  "minima": {
+    "1048576": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 38,
+            "ceil_word_space": 3740434344477351388916475705363381856681,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 37,
+            "floor_word_space": 340039485861577398992406882305761986971,
+            "radix": 11
+          },
+          "fts_bytes": 1904,
+          "fts_signing_hashes": 1507322,
+          "fts_verify_hashes": 120,
+          "hypertree_bytes": 1608,
+          "hypertree_fixed_signing_hashes": 3440638,
+          "hypertree_verify_hashes": 232,
+          "ledger_hash_adjustment": 1,
+          "message_verify_hashes": 1,
+          "mmax_chooser": null,
+          "octopus_attempts": null,
+          "octopus_favorable_subsets": null,
+          "octopus_total_subsets": null,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 353,
+          "wots_attempts_per_layer": 2035603,
+          "wots_search_hashes": 4071206,
+          "wots_words": 1837507569746220484713299723776785
+        },
+        "parameters": {
+          "S_wn": 278,
+          "a": 16,
+          "d": 2,
+          "h": 24,
+          "k": 8,
+          "l": 38,
+          "mmax": null,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_F+C",
+          "w": 11,
+          "z": 16
+        },
+        "security": {
+          "literal": {
+            "lower": "2.413694287419405681222592392093082826327792114996906928126717147209219449354670608464400206642220008E-39",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "2.413694287419405729104871425630178917863857740515475228577698104672513301075172487829609646000264946E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "full_k_fors",
+          "track": {
+            "lower": "1.138853539893773194520624590833916548587383284233308692015063034799339807495648534879862959275215049E-39",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "1.138853539893773242402903624371012640123448909751876992466043992262633659216150414245072398633226547E-39",
+            "verdict": "pass"
+          },
+          "track_model": "forced_zero_k_minus_one",
+          "verdict": "pass"
+        },
+        "tuple": [
+          3544,
+          354,
+          161570,
+          9019166,
+          1048576
+        ],
+        "within_box": true
+      },
+      "closest": {
+        "evaluation": {
+          "caps": {
+            "predicate": true,
+            "signing": true,
+            "verifier": true
+          },
+          "components": {
+            "chain_length_audit": {
+              "ceil_chains": 43,
+              "ceil_word_space": 680564733841876926926749214863536422912,
+              "digest_bytes": 16,
+              "digest_word_space": 340282366920938463463374607431768211456,
+              "floor_chains": 42,
+              "floor_word_space": 85070591730234615865843651857942052864,
+              "radix": 8
+            },
+            "fts_bytes": 1904,
+            "fts_signing_hashes": 1507322,
+            "fts_verify_hashes": 120,
+            "hypertree_bytes": 1768,
+            "hypertree_fixed_signing_hashes": 2834430,
+            "hypertree_verify_hashes": 190,
+            "ledger_hash_adjustment": 1,
+            "message_verify_hashes": 1,
+            "mmax_chooser": null,
+            "octopus_attempts": null,
+            "octopus_favorable_subsets": null,
+            "octopus_total_subsets": null,
+            "randomness_bytes": 32,
+            "study_verifier_hashes": 311,
+            "wots_attempts_per_layer": 2609439,
+            "wots_search_hashes": 5218878,
+            "wots_words": 260808878974682305216563843194952
+          },
+          "parameters": {
+            "S_wn": 220,
+            "a": 16,
+            "d": 2,
+            "h": 24,
+            "k": 8,
+            "l": 43,
+            "mmax": null,
+            "n": 16,
+            "q_s": 1048576,
+            "scheme": "W+C_F+C",
+            "w": 8,
+            "z": 16
+          },
+          "security": {
+            "literal": {
+              "lower": "2.413694287419405681222592392093082826327792114996906928126717147209219449354670608464400206642220008E-39",
+              "precision_digits": 100,
+              "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+              "terms": 24,
+              "upper": "2.413694287419405729104871425630178917863857740515475228577698104672513301075172487829609646000264946E-39",
+              "verdict": "pass"
+            },
+            "literal_model": "full_k_fors",
+            "track": {
+              "lower": "1.138853539893773194520624590833916548587383284233308692015063034799339807495648534879862959275215049E-39",
+              "precision_digits": 100,
+              "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+              "terms": 24,
+              "upper": "1.138853539893773242402903624371012640123448909751876992466043992262633659216150414245072398633226547E-39",
+              "verdict": "pass"
+            },
+            "track_model": "forced_zero_k_minus_one",
+            "verdict": "pass"
+          },
+          "tuple": [
+            3704,
+            312,
+            155973,
+            9560630,
+            1048576
+          ],
+          "within_box": true
+        },
+        "relative_gap": {
+          "denominator": 160228,
+          "numerator": -4255
+        }
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 1904,
+          "fts_signing_hashes": 1507322,
+          "fts_verify_hashes": 120,
+          "hypertree_bytes": 1768,
+          "hypertree_fixed_signing_hashes": 2834430,
+          "hypertree_verify_hashes": 190,
+          "ledger_hash_adjustment": 1,
+          "message_verify_hashes": 1,
+          "mmax_chooser": null,
+          "octopus_attempts": null,
+          "octopus_favorable_subsets": null,
+          "octopus_total_subsets": null,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 311,
+          "wots_attempts_per_layer": 2609439,
+          "wots_search_hashes": 5218878,
+          "wots_words": 260808878974682305216563843194952
+        },
+        "parameters": {
+          "S_wn": 220,
+          "a": 16,
+          "d": 2,
+          "h": 24,
+          "k": 8,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 16
+        },
+        "security": {
+          "literal": {
+            "lower": "2.413694287419405681222592392093082826327792114996906928126717147209219449354670608464400206642220008E-39",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "2.413694287419405729104871425630178917863857740515475228577698104672513301075172487829609646000264946E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "full_k_fors",
+          "track": {
+            "lower": "1.138853539893773194520624590833916548587383284233308692015063034799339807495648534879862959275215049E-39",
+            "precision_digits": 100,
+            "tail_upper": "4.788227903353709609153606562551856830045098095746329385172050187936520943935798160698495308645790567E-56",
+            "terms": 24,
+            "upper": "1.138853539893773242402903624371012640123448909751876992466043992262633659216150414245072398633226547E-39",
+            "verdict": "pass"
+          },
+          "track_model": "forced_zero_k_minus_one",
+          "verdict": "pass"
+        },
+        "tuple": [
+          3704,
+          312,
+          155973,
+          9560630,
+          1048576
+        ],
+        "within_box": true
+      }
+    },
+    "65536": {
+      "bytes": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 39,
+            "ceil_word_space": 1000000000000000000000000000000000000000,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 38,
+            "floor_word_space": 100000000000000000000000000000000000000,
+            "radix": 10
+          },
+          "fts_bytes": 2304,
+          "fts_signing_hashes": 3407865,
+          "fts_verify_hashes": 145,
+          "hypertree_bytes": 852,
+          "hypertree_fixed_signing_hashes": 6422527,
+          "hypertree_verify_hashes": 120,
+          "ledger_hash_adjustment": 1,
+          "message_verify_hashes": 1,
+          "mmax_chooser": null,
+          "octopus_attempts": null,
+          "octopus_favorable_subsets": null,
+          "octopus_total_subsets": null,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 266,
+          "wots_attempts_per_layer": 159470,
+          "wots_search_hashes": 159470,
+          "wots_words": 6270783212251085685649286617632075
+        },
+        "parameters": {
+          "S_wn": 247,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 39,
+          "mmax": null,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_F+C",
+          "w": 10,
+          "z": 17
+        },
+        "security": {
+          "literal": {
+            "lower": "2.655175225812698212262707530283823559334503161399327779790474829597756802170743921214139046165010595E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "2.655175225812698223552003437904363127293815448806198262578578545904414584672930779259017487413322622E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "full_k_fors",
+          "track": {
+            "lower": "2.791106988323740087108128485225269924202321541442674456843317310403229025887485014895234804772959259E-40",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "2.791106988323740200001087561430665603795444415511379284724354473469806850909353595344019217254681985E-40",
+            "verdict": "pass"
+          },
+          "track_model": "forced_zero_k_minus_one",
+          "verdict": "pass"
+        },
+        "tuple": [
+          3188,
+          267,
+          138978,
+          9989862,
+          65536
+        ],
+        "within_box": true
+      },
+      "closest": {
+        "evaluation": {
+          "caps": {
+            "predicate": true,
+            "signing": true,
+            "verifier": true
+          },
+          "components": {
+            "chain_length_audit": {
+              "ceil_chains": 43,
+              "ceil_word_space": 680564733841876926926749214863536422912,
+              "digest_bytes": 16,
+              "digest_word_space": 340282366920938463463374607431768211456,
+              "floor_chains": 42,
+              "floor_word_space": 85070591730234615865843651857942052864,
+              "radix": 8
+            },
+            "fts_bytes": 2304,
+            "fts_signing_hashes": 3407865,
+            "fts_verify_hashes": 145,
+            "hypertree_bytes": 916,
+            "hypertree_fixed_signing_hashes": 5668863,
+            "hypertree_verify_hashes": 101,
+            "ledger_hash_adjustment": 1,
+            "message_verify_hashes": 1,
+            "mmax_chooser": null,
+            "octopus_attempts": null,
+            "octopus_favorable_subsets": null,
+            "octopus_total_subsets": null,
+            "randomness_bytes": 32,
+            "study_verifier_hashes": 247,
+            "wots_attempts_per_layer": 702896,
+            "wots_search_hashes": 702896,
+            "wots_words": 968229850248304913745475907056520
+          },
+          "parameters": {
+            "S_wn": 216,
+            "a": 17,
+            "d": 1,
+            "h": 14,
+            "k": 9,
+            "l": 43,
+            "mmax": null,
+            "n": 16,
+            "q_s": 65536,
+            "scheme": "W+C_F+C",
+            "w": 8,
+            "z": 17
+          },
+          "security": {
+            "literal": {
+              "lower": "2.655175225812698212262707530283823559334503161399327779790474829597756802170743921214139046165010595E-39",
+              "precision_digits": 100,
+              "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+              "terms": 66,
+              "upper": "2.655175225812698223552003437904363127293815448806198262578578545904414584672930779259017487413322622E-39",
+              "verdict": "pass"
+            },
+            "literal_model": "full_k_fors",
+            "track": {
+              "lower": "2.791106988323740087108128485225269924202321541442674456843317310403229025887485014895234804772959259E-40",
+              "precision_digits": 100,
+              "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+              "terms": 66,
+              "upper": "2.791106988323740200001087561430665603795444415511379284724354473469806850909353595344019217254681985E-40",
+              "verdict": "pass"
+            },
+            "track_model": "forced_zero_k_minus_one",
+            "verdict": "pass"
+          },
+          "tuple": [
+            3252,
+            248,
+            136312,
+            9779624,
+            65536
+          ],
+          "within_box": true
+        },
+        "relative_gap": {
+          "denominator": 74375,
+          "numerator": -6219
+        }
+      },
+      "gas": {
+        "caps": {
+          "predicate": true,
+          "signing": true,
+          "verifier": true
+        },
+        "components": {
+          "chain_length_audit": {
+            "ceil_chains": 43,
+            "ceil_word_space": 680564733841876926926749214863536422912,
+            "digest_bytes": 16,
+            "digest_word_space": 340282366920938463463374607431768211456,
+            "floor_chains": 42,
+            "floor_word_space": 85070591730234615865843651857942052864,
+            "radix": 8
+          },
+          "fts_bytes": 2304,
+          "fts_signing_hashes": 3407865,
+          "fts_verify_hashes": 145,
+          "hypertree_bytes": 916,
+          "hypertree_fixed_signing_hashes": 5668863,
+          "hypertree_verify_hashes": 101,
+          "ledger_hash_adjustment": 1,
+          "message_verify_hashes": 1,
+          "mmax_chooser": null,
+          "octopus_attempts": null,
+          "octopus_favorable_subsets": null,
+          "octopus_total_subsets": null,
+          "randomness_bytes": 32,
+          "study_verifier_hashes": 247,
+          "wots_attempts_per_layer": 702896,
+          "wots_search_hashes": 702896,
+          "wots_words": 968229850248304913745475907056520
+        },
+        "parameters": {
+          "S_wn": 216,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 17
+        },
+        "security": {
+          "literal": {
+            "lower": "2.655175225812698212262707530283823559334503161399327779790474829597756802170743921214139046165010595E-39",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "2.655175225812698223552003437904363127293815448806198262578578545904414584672930779259017487413322622E-39",
+            "verdict": "pass"
+          },
+          "literal_model": "full_k_fors",
+          "track": {
+            "lower": "2.791106988323740087108128485225269924202321541442674456843317310403229025887485014895234804772959259E-40",
+            "precision_digits": 100,
+            "tail_upper": "1.128929590762053956795931228740687048278810371630665778250218685804487844124815882473863137623746423E-56",
+            "terms": 66,
+            "upper": "2.791106988323740200001087561430665603795444415511379284724354473469806850909353595344019217254681985E-40",
+            "verdict": "pass"
+          },
+          "track_model": "forced_zero_k_minus_one",
+          "verdict": "pass"
+        },
+        "tuple": [
+          3252,
+          248,
+          136312,
+          9779624,
+          65536
+        ],
+        "within_box": true
+      }
+    }
+  },
+  "partition": {
+    "complete": true,
+    "count": 1,
+    "index": 0,
+    "whole_manifest_complete": true
+  },
+  "pors_minima": {
+    "1048576": {
+      "bytes": null,
+      "gas": null
+    },
+    "65536": {
+      "bytes": null,
+      "gas": null
+    }
+  },
+  "q_minima": {
+    "1048576": {
+      "bytes": {
+        "parameters": {
+          "S_wn": 278,
+          "a": 16,
+          "d": 2,
+          "h": 24,
+          "k": 8,
+          "l": 38,
+          "mmax": null,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_F+C",
+          "w": 11,
+          "z": 16
+        },
+        "tuple": [
+          3544,
+          354,
+          161570,
+          9019166,
+          1048576
+        ]
+      },
+      "closest": {
+        "parameters": {
+          "S_wn": 220,
+          "a": 16,
+          "d": 2,
+          "h": 24,
+          "k": 8,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 16
+        },
+        "tuple": [
+          3704,
+          312,
+          155973,
+          9560630,
+          1048576
+        ]
+      },
+      "gas": {
+        "parameters": {
+          "S_wn": 220,
+          "a": 16,
+          "d": 2,
+          "h": 24,
+          "k": 8,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 1048576,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 16
+        },
+        "tuple": [
+          3704,
+          312,
+          155973,
+          9560630,
+          1048576
+        ]
+      }
+    },
+    "65536": {
+      "bytes": {
+        "parameters": {
+          "S_wn": 247,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 39,
+          "mmax": null,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_F+C",
+          "w": 10,
+          "z": 17
+        },
+        "tuple": [
+          3188,
+          267,
+          138978,
+          9989862,
+          65536
+        ]
+      },
+      "closest": {
+        "parameters": {
+          "S_wn": 216,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 17
+        },
+        "tuple": [
+          3252,
+          248,
+          136312,
+          9779624,
+          65536
+        ]
+      },
+      "gas": {
+        "parameters": {
+          "S_wn": 216,
+          "a": 17,
+          "d": 1,
+          "h": 14,
+          "k": 9,
+          "l": 43,
+          "mmax": null,
+          "n": 16,
+          "q_s": 65536,
+          "scheme": "W+C_F+C",
+          "w": 8,
+          "z": 17
+        },
+        "tuple": [
+          3252,
+          248,
+          136312,
+          9779624,
+          65536
+        ]
+      }
+    }
+  },
+  "q_verdicts": {
+    "1048576": "NEW RECORD",
+    "65536": "NEW RECORD"
+  },
+  "rejected_by_gate_nonexclusive": {
+    "predicate": 1126982,
+    "signing": 1462286,
+    "verifier": 1104184
+  },
+  "sha256": {
+    "manifest": "87ead2813372c49c0c2ac0da295254eb4f82505e91913b05b5ddacab02ead9e2",
+    "model.py": "ce7ae998749300b0a4d6ad1011011b5944d360ee183dc844a9e89ae7e8a6998a",
+    "search.py": "e6489e9b69f2f215b8a6490bbb8fba53db8e24d82f37c09d65dd71f68fa1b4ec"
+  },
+  "shard": "fc-g2",
+  "thresholds": {
+    "1048576": {
+      "bytes": 3096,
+      "gas": 160228
+    },
+    "65536": {
+      "bytes": 2920,
+      "gas": 148750
+    }
+  },
+  "verdict": "NEW RECORD"
+}
+
