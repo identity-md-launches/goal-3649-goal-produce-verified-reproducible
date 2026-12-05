@@ -5,7 +5,7 @@ an exact combinatorial Octopus frontier count. No Sage or SciPy is required.
 """
 from __future__ import annotations
 
-from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING, ROUND_HALF_EVEN
+from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 from functools import lru_cache
 from fractions import Fraction
 from math import comb
@@ -13,6 +13,9 @@ from math import comb
 
 SCHEMES = ("W+C_F+C", "W+C", "W+C_P+FP")
 LIMIT = Fraction(1, 2 ** 128)
+TAIL_TARGET = Decimal("1e-55")
+SIGNING_LIMIT = 10_000_000
+VERIFIER_LIMIT = 450
 
 
 def ceildiv(x: int, y: int) -> int:
@@ -34,6 +37,7 @@ def chain_length_audit(w: int, n: int = 16) -> dict:
             "ceil_word_space":value,"digest_word_space":target}
 
 
+@lru_cache(maxsize=None)
 def wots_words(w: int, l: int, target: int) -> int:
     """Inclusion/exclusion coefficient of (1+x+...+x^(w-1))^l."""
     if w < 2 or l < 1 or target < 0 or target > l * (w - 1):
@@ -69,13 +73,57 @@ def frontier_counts(t: int, kcap: int, mcap: int) -> dict[tuple[int, int], int]:
     return out
 
 
+@lru_cache(maxsize=None)
+def octopus_cdf(k: int, a: int, cutoff: int) -> tuple[int, ...]:
+    t = k << a
+    histogram = frontier_counts(t, k, cutoff)
+    cumulative = [0]
+    for m in range(cutoff + 1):
+        cumulative.append(cumulative[-1] + histogram.get((k, m), 0))
+    return tuple(cumulative[1:])
+
+
 def octopus_attempts(k: int, a: int, mmax: int) -> tuple[int, int, int]:
-    t = k * (1 << a)
-    favorable = sum(v for (kk, mm), v in frontier_counts(t, k, mmax).items()
-                    if kk == k)
+    cutoff = max(0, (k-1)*a - ceildiv(350, 16) + 19, mmax)
+    favorable = octopus_cdf(k, a, cutoff)[mmax]
     if favorable == 0:
         raise ValueError("Octopus threshold has zero accepted subsets")
-    return ceildiv(comb(t, k), favorable), favorable, comb(t, k)
+    total = comb(k << a, k)
+    return ceildiv(total, favorable), favorable, total
+
+
+def derive_mmax(u, l, w, wots_work, d, k, a):
+    """Pinned 20-step chooser with exact ceilings and an integer gas ratio."""
+    def keccak(size):
+        return 30 + 6*ceildiv(size, 32)
+
+    leaves = 1 << a
+    t = k * leaves
+    prf, th1, th2, th1c = map(keccak, (44, 44, 60, 48))
+    message = keccak(96) + keccak(84)
+    xmss_leaves = 1 << u
+    merkle = xmss_leaves*(l*prf + l*(w-1)*th1 + keccak(28+16*l)) + (xmss_leaves-1)*th2
+    hyper = d*merkle + wots_work*th1c
+    fors = ((k-1)*(leaves*(prf+th1) + (leaves-1)*th2)
+            + keccak(28+16*(k-1)) + leaves*message)
+    pors_fixed = t*(prf+th1) + (t-1)*th2
+    start = (k-1)*a - ceildiv(350, 16)
+    cutoff = start + 19
+    if cutoff < 0:
+        raise ValueError("PORS chooser ends below zero")
+    cdf = octopus_cdf(k, a, cutoff)
+    total = comb(t, k)
+    for m in range(max(0, start), cutoff + 1):
+        favorable = cdf[m]
+        if not favorable:
+            continue
+        attempts = ceildiv(total, favorable)
+        passes = 100*(hyper+pors_fixed+attempts*message) < 111*(hyper+fors)
+        if passes or m == cutoff:
+            return m, {"first_m":start, "step":m-start+1, "fallback":not passes,
+                       "pors_weighted_gas":hyper+pors_fixed+attempts*message,
+                       "fors_c_weighted_gas":hyper+fors}
+    raise ValueError("PORS chooser has no feasible threshold")
 
 
 def _op(mode: str, action):
@@ -85,6 +133,19 @@ def _op(mode: str, action):
         return action()
 
 
+def _power(base, exponent):
+    # Decimal's general power operation need not be correctly rounded.
+    result = Decimal(1)
+    while exponent:
+        if exponent & 1:
+            result *= base
+        exponent >>= 1
+        if exponent:
+            base *= base
+    return result
+
+
+@lru_cache(maxsize=None)
 def security_interval(q: int, h: int, k: int, a: int, scheme: str, z: int = 0):
     """Directed 100-digit interval for the study's conditional occupancy risk.
 
@@ -96,10 +157,13 @@ def security_interval(q: int, h: int, k: int, a: int, scheme: str, z: int = 0):
         raise ValueError("bad security parameters")
     H = 1 << h
     A = 1 << a
-    p0lo = _op(ROUND_FLOOR, lambda: (Decimal(H-1) / H) ** q)
-    p0hi = _op(ROUND_CEILING, lambda: (Decimal(H-1) / H) ** q)
+    p0lo = _op(ROUND_FLOOR, lambda: _power(Decimal(H-1) / H, q))
+    p0hi = _op(ROUND_CEILING, lambda: _power(Decimal(H-1) / H, q))
     lo = hi = Decimal(0)
     tail = Decimal(1)
+    miss_base_lo = _op(ROUND_FLOOR, lambda: Decimal(A-1) / A)
+    miss_base_hi = _op(ROUND_CEILING, lambda: Decimal(A-1) / A)
+    miss_lo = miss_hi = Decimal(1)
     for r in range(1, min(q, 20000) + 1):
         ratio_num, ratio_den = q-r+1, r*(H-1)
         p0lo = _op(ROUND_FLOOR, lambda: p0lo * ratio_num / ratio_den)
@@ -110,18 +174,19 @@ def security_interval(q: int, h: int, k: int, a: int, scheme: str, z: int = 0):
             f_hi = _op(ROUND_CEILING, lambda: Decimal(num) / den)
         else:
             m = k-1 if scheme == "W+C_F+C" else k
-            miss_lo = _op(ROUND_FLOOR, lambda: (Decimal(A-1) / A) ** r)
-            miss_hi = _op(ROUND_CEILING, lambda: (Decimal(A-1) / A) ** r)
-            f_lo = _op(ROUND_FLOOR, lambda: ((1-miss_hi) ** m) / (1 << z))
-            f_hi = _op(ROUND_CEILING, lambda: ((1-miss_lo) ** m) / (1 << z))
+            miss_lo = _op(ROUND_FLOOR, lambda: miss_lo * miss_base_lo)
+            miss_hi = _op(ROUND_CEILING, lambda: miss_hi * miss_base_hi)
+            f_lo = _op(ROUND_FLOOR, lambda: _power(1-miss_hi, m) / (1 << z))
+            f_hi = _op(ROUND_CEILING, lambda: _power(1-miss_lo, m) / (1 << z))
         lo = _op(ROUND_FLOOR, lambda: lo + p0lo * f_lo)
         hi = _op(ROUND_CEILING, lambda: hi + p0hi * f_hi)
         if r < q:
             ratio = _op(ROUND_CEILING, lambda: Decimal(q-r) / ((r+1)*(H-1)))
             if ratio < 1:
                 next_mass = _op(ROUND_CEILING, lambda: p0hi * ratio)
-                tail = _op(ROUND_CEILING, lambda: next_mass / (1-ratio))
-                if tail < Decimal(2) ** -180:
+                denominator = _op(ROUND_FLOOR, lambda: 1-ratio)
+                tail = _op(ROUND_CEILING, lambda: next_mass / denominator)
+                if tail < TAIL_TARGET:
                     break
     else:
         if r == q:
@@ -143,8 +208,14 @@ def security_interval(q: int, h: int, k: int, a: int, scheme: str, z: int = 0):
 
 def gas(B: int, H: int) -> int:
     """EIP-7623 model with exact decimal coefficients and ties to even."""
-    compute = (Decimal("36117.58") + Decimal("194.204") * H).to_integral_value(rounding=ROUND_HALF_EVEN)
-    return max(16*B + int(compute), 40*B)
+    quotient, remainder = divmod(36117580 + 194204*H, 1000)
+    compute = quotient + int(remainder > 500 or (remainder == 500 and quotient % 2))
+    return max(16*B + compute, 40*B)
+
+
+def within_limits(signing, verifier):
+    return signing <= SIGNING_LIMIT and verifier <= VERIFIER_LIMIT
+
 
 
 def evaluate(p: dict) -> dict:
@@ -165,17 +236,20 @@ def evaluate(p: dict) -> dict:
     if l < chain_audit["ceil_chains"]:
         raise ValueError("WOTS word space has fewer than 2^128 words")
     if scheme == "W+C_F+C":
-        if z < a:
-            raise ValueError("FORS+C requires z >= a")
+        if z != a:
+            raise ValueError("FORS+C requires z = a")
     elif z != 0:
         raise ValueError("z applies only to FORS+C")
     nu = wots_words(w,l,S)
     if nu == 0:
         raise ValueError("target sum has no WOTS encodings")
+    u = h//d
+    wots_attempts = ceildiv(w**l, nu)
+    chooser = None
     if scheme == "W+C_P+FP":
-        mmax = p.get("mmax")
-        if type(mmax) is not int or mmax < 0:
-            raise ValueError("PORS+FP requires nonnegative integer mmax")
+        mmax, chooser = derive_mmax(u, l, w, d*wots_attempts, d, k, a)
+        if "mmax" in p and (type(p["mmax"]) is not int or p["mmax"] != mmax):
+            raise ValueError(f"mmax must match derived threshold {mmax}")
         pors_attempts, favorable, subsets = octopus_attempts(k,a,mmax)
         t = k * (1 << a)
         largest = 1 << (t.bit_length()-1)
@@ -195,15 +269,21 @@ def evaluate(p: dict) -> dict:
         fts_bytes = 16*k*(a+1)
         fts_verify = k*(a+1)+1
         fts_sign = k*(3*(1 << a)-1)+1+2
-    u = h//d
-    wots_attempts = ceildiv(w**l, nu)
     hyper_fixed = d*((1 << u)*(l*w+2)-1)
     sign = hyper_fixed+d*wots_attempts+fts_sign
     bytes_ = 32 + fts_bytes + d*(16*(l+u)+4)
     study_verify = 1+fts_verify+d*((w-1)*l-S+2)+h
     ledger_adjustment = int(scheme == "W+C_F+C")
     verify = study_verify+ledger_adjustment
-    risk = security_interval(q,h,k,a,scheme,z)
+    primary_scheme = "W+C" if scheme == "W+C_F+C" else scheme
+    literal = security_interval(q,h,k,a,primary_scheme)
+    track = security_interval(q,h,k,a,scheme,z) if scheme == "W+C_F+C" else None
+    verdicts = {literal["verdict"], track["verdict"] if track else "pass"}
+    verdict = "fail" if "fail" in verdicts else "unresolved" if "unresolved" in verdicts else "pass"
+    risk = {"verdict":verdict, "literal":literal, "track":track,
+            "literal_model":"clipped_hypergeometric" if scheme == "W+C_P+FP" else "full_k_fors",
+            "track_model":"forced_zero_k_minus_one" if track else None}
+
     components = {"randomness_bytes":32, "fts_bytes":fts_bytes,
                   "hypertree_bytes":d*(16*(l+u)+4), "fts_verify_hashes":fts_verify,
                   "hypertree_verify_hashes":d*((w-1)*l-S+2)+h,
@@ -214,13 +294,13 @@ def evaluate(p: dict) -> dict:
                   "chain_length_audit":chain_audit,
                   "wots_search_hashes":d*wots_attempts,
                   "fts_signing_hashes":fts_sign,
-                  "octopus_attempts":pors_attempts,
+                  "octopus_attempts":pors_attempts, "mmax_chooser":chooser,
                   "octopus_favorable_subsets":favorable,
                   "octopus_total_subsets":subsets}
-    admissible = (sign <= 10_000_000 and verify <= 450 and risk["verdict"] == "pass")
+    admissible = (within_limits(sign, verify) and risk["verdict"] == "pass")
     return {"parameters": {**{x:p[x] for x in required}, "z":z, "mmax":mmax},
             "tuple": [bytes_,verify,gas(bytes_,verify),sign,q],
             "components":components,"security":risk,
             "within_box":admissible,
-            "caps":{"signing":sign<=10_000_000,"verifier":verify<=450,
+            "caps":{"signing":sign<=SIGNING_LIMIT,"verifier":verify<=VERIFIER_LIMIT,
                     "predicate":risk["verdict"]=="pass"}}

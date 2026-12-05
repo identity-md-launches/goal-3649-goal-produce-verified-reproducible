@@ -9,7 +9,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from model import evaluate, gas, wots_words, security_interval, chain_length_audit
+from model import evaluate, gas, wots_words, security_interval, chain_length_audit, within_limits, SIGNING_LIMIT, ceildiv
 
 
 HERE = Path(__file__).resolve().parent
@@ -40,23 +40,36 @@ def selftest():
     for row in fixtures["cases"]:
         try:
             found = evaluate(row["parameters"])
-            checks = {
+            costs = {
                 "tuple":found["tuple"] == row["tuple"],
                 "study_verifier_hashes":found["components"]["study_verifier_hashes"] == row["study_verifier_hashes"],
                 "components":all(found["components"][key] == value for key,value in row["components"].items()),
                 "wots_words":found["components"]["wots_words"] == row["wots_words"],
                 "octopus_favorable_subsets":found["components"]["octopus_favorable_subsets"] == row["octopus_favorable_subsets"],
                 "octopus_attempts":found["components"]["octopus_attempts"] == row["octopus_attempts"],
-                "predicate":found["security"]["verdict"] == "pass",
-                "caps":found["within_box"]
+                "derived_m":found["parameters"]["mmax"] == row["parameters"].get("mmax"),
             }
-            for name, passed in checks.items():
+            admission = {
+                "literal_predicate":found["security"]["literal"]["verdict"] == (
+                    "fail" if row["parameters"]["scheme"] == "W+C_F+C" else "pass"),
+                "track_predicate":found["security"]["track"] is None or found["security"]["track"]["verdict"] == "pass",
+                "caps":found["caps"]["signing"] and found["caps"]["verifier"],
+                "primary_admission":found["within_box"] == (row["parameters"]["scheme"] != "W+C_F+C")
+            }
+            for name, passed in {**costs, **admission}.items():
                 if not passed:
                     failures.append(f"{row['id']}: {name}")
-            cases.append({"id":row["id"],"checks":checks,"computed":found})
+            cases.append({"id":row["id"],"cost_checks":costs,"admission_checks":admission,"computed":found})
         except Exception as exc:
             failures.append(f"{row['id']}: {type(exc).__name__}: {exc}")
+    example = evaluate(load_json(str(HERE / "example.json")))
     model_checks = {
+        "track_only_example":not example["within_box"] and example["security"]["literal"]["verdict"] == "fail"
+            and example["security"]["track"]["verdict"] == "pass",
+        "inclusive_caps":within_limits(10_000_000,450),
+        "signing_over_cap":not within_limits(10_000_001,450),
+        "verifier_over_cap":not within_limits(10_000_000,451),
+        "ceil_exact_and_partial":ceildiv(16,4) == 4 and ceildiv(17,4) == 5,
         "wots_exact_small": wots_words(2, 4, 2) == 6,
         "wots_zero_outside": wots_words(4, 3, 10) == 0,
         "gas_execution": gas(2920,369) == 154499,
@@ -71,16 +84,16 @@ def selftest():
     for name, passed in model_checks.items():
         if not passed:
             failures.append(f"model: {name}")
-    baseline_pass = len(cases)==len(fixtures["cases"]) and all(all(c["checks"].values()) for c in cases)
+    baseline_pass = len(cases)==len(fixtures["cases"]) and all(all(c["cost_checks"].values()) for c in cases)
     return {"gates":{"baselines":"pass" if baseline_pass else "fail",
-                     "model":"pass" if baseline_pass and all(model_checks.values()) else "fail"},
+                     "model":"pass" if baseline_pass and not failures else "fail"},
             "model_checks":model_checks,
             "chain_audits":[chain_length_audit(w) for w in (4,8,16)],
-            "baselines":cases,"failures":failures,
+            "baselines":cases,"track_only_example":example,"failures":failures,
             "discrepancies":["PR #132 ledger has 316 verifier hashes; pinned costs.sage gives 315. This tool adds the ledger's one hash for the reported tuple and gas.",
                              "PR #134's body reports gas from the study's different calibrated execution proxy. This tool uses the task's exact decimal B/H gas formula."],
             "limitations":["Predicate is the study's conditional classical occupancy model, not end-to-end cryptographic security.",
-                           "PORS thresholds are explicit input; exact Octopus subsets and grinding work are recomputed."]}
+                           "PORS thresholds and grinding work use exact Octopus counts in the pinned gas-weighted chooser."]}
 
 
 def options(value):
@@ -113,7 +126,7 @@ def cheap_prune(p):
         h,d,w,l = (p[x] for x in ("h","d","w","l"))
         if not all(type(v) is int for v in (h,d,w,l)) or h < 1 or d < 1 or h%d or w < 2 or l < 1:
             return "invalid_domain"
-        if d*((1 << (h//d))*(l*w+2)-1) > 10_000_000:
+        if d*((1 << (h//d))*(l*w+2)-1) > SIGNING_LIMIT:
             return "signer_lower_bound"
     except (KeyError,OverflowError,ValueError):
         return "invalid_domain"
@@ -128,6 +141,8 @@ def search(manifest, partition_index=0, partition_count=1):
               "rejected_box":0,"unresolved":0,"errors":0,"accepted":0}
     minima = {str(q):{"bytes":None,"gas":None,"closest":None} for q in THRESHOLDS}
     error_details = []
+    pors_minima = {str(q):{"bytes":None,"gas":None} for q in THRESHOLDS}
+    rejected_by_gate = {"predicate":0,"signing":0,"verifier":0}
     for idx,p in enumerate(enumerate_manifest(manifest)):
         counts["enumerated"] += 1
         if idx % partition_count != partition_index:
@@ -155,6 +170,8 @@ def search(manifest, partition_index=0, partition_count=1):
             continue
         if not v["within_box"]:
             counts["rejected_box"] += 1
+            for key, passed in v["caps"].items():
+                rejected_by_gate[key] += int(not passed)
             continue
         counts["accepted"] += 1
         q = str(v["tuple"][4])
@@ -165,6 +182,11 @@ def search(manifest, partition_index=0, partition_count=1):
             old = m[key]
             if old is None or (v["tuple"][metric],v["tuple"]) < (old["tuple"][metric],old["tuple"]):
                 m[key] = v
+        if p["scheme"] == "W+C_P+FP" and q in pors_minima:
+            for key,metric in (("bytes",0),("gas",2)):
+                old = pors_minima[q][key]
+                if old is None or (v["tuple"][metric],v["tuple"]) < (old["tuple"][metric],old["tuple"]):
+                    pors_minima[q][key] = v
         threshold = THRESHOLDS.get(v["tuple"][4])
         if threshold:
             gap = min(Fraction(v["tuple"][0]-threshold["bytes"],threshold["bytes"]),
@@ -180,13 +202,14 @@ def search(manifest, partition_index=0, partition_count=1):
         th = THRESHOLDS.get(int(q))
         improvements[q] = bool(th and ((m["bytes"] and m["bytes"]["tuple"][0] < th["bytes"])
                                         or (m["gas"] and m["gas"]["tuple"][2] < th["gas"])))
-    complete = counts["unresolved"] == 0 and counts["errors"] == 0
+    complete = not any(counts[key] for key in ("unresolved","errors","pruned_invalid_domain"))
     q_verdicts = {q:("INCOMPLETE" if not complete or partition_count != 1 else
                      "NEW RECORD" if better else "NO IMPROVEMENT")
                   for q,better in improvements.items()}
     return {"manifest":manifest,"partition":{"index":partition_index,"count":partition_count,
                                                 "complete":complete,"whole_manifest_complete":complete and partition_count==1},
-            "counts":counts,"minima":minima,"thresholds":THRESHOLDS,
+            "counts":counts,"rejected_by_gate_nonexclusive":rejected_by_gate,
+            "minima":minima,"pors_minima":pors_minima,"thresholds":THRESHOLDS,
             "improvements":improvements,"q_verdicts":q_verdicts,"error_details":error_details,
             "verdict":"INCOMPLETE" if not complete or partition_count != 1 else
                       "NEW RECORD" if any(improvements.values()) else "NO IMPROVEMENT"}

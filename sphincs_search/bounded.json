@@ -3,7 +3,7 @@
   "description": "Explicit local target-sum sweep around the PR #132/#134 shapes; this is not a global parameter floor.",
   "cases": [
     {"scheme":"W+C_F+C","n":16,"h":13,"d":1,"k":10,"a":16,"z":16,"w":16,"l":32,"S_wn":{"start":320,"stop":380,"step":1},"q_s":65536},
-    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":9,"a":13,"z":0,"w":16,"l":32,"S_wn":{"start":345,"stop":370,"step":1},"mmax":83,"q_s":65536},
-    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":8,"a":16,"z":0,"w":16,"l":32,"S_wn":{"start":345,"stop":370,"step":1},"mmax":95,"q_s":1048576}
+    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":9,"a":13,"z":0,"w":16,"l":32,"S_wn":{"start":345,"stop":370,"step":1},"q_s":65536},
+    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":8,"a":16,"z":0,"w":16,"l":32,"S_wn":{"start":345,"stop":370,"step":1},"q_s":1048576}
   ]
 }

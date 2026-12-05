@@ -5,8 +5,8 @@ from decimal import Decimal
 from fractions import Fraction
 from math import comb
 
-from model import frontier_counts, octopus_attempts, security_interval, wots_words, gas, chain_length_audit
-from search import search
+from model import frontier_counts, octopus_attempts, security_interval, wots_words, gas, chain_length_audit, derive_mmax, evaluate
+from search import search, load_json, HERE, enumerate_manifest
 
 
 def brute_frontier(t, selected):
@@ -79,9 +79,41 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(gas(0,480),129336)
         self.assertEqual(gas(4000,0),160000)
 
+    def test_mmax_tracks_wots_sum(self):
+        params = load_json(str(HERE / "baselines.json"))["cases"][0]["parameters"].copy()
+        self.assertEqual(evaluate(params)["parameters"]["mmax"], 83)
+        params["S_wn"] = 360
+        with self.assertRaisesRegex(ValueError, "derived threshold 82"):
+            evaluate(params)
+        del params["mmax"]
+        self.assertEqual(evaluate(params)["parameters"]["mmax"], 82)
+
+    def test_mmax_final_fallback(self):
+        m, detail = derive_mmax(1, 32, 16, 1, 1, 3, 20)
+        self.assertEqual((m, detail["step"], detail["fallback"]), (37, 20, True))
+        self.assertGreaterEqual(100*detail["pors_weighted_gas"], 111*detail["fors_c_weighted_gas"])
+
+    def test_canonical_cartesian_grid(self):
+        actual = list(enumerate_manifest(load_json(str(HERE / "canonical.json"))))
+        keys = ("scheme", "n", "h", "d", "k", "a", "z", "w", "l", "S_wn", "q_s")
+        unique = {tuple(p[key] for key in keys) for p in actual}
+        fors = [(10,16),(9,17),(8,18),(8,17),(7,18),(7,19),(9,15),(8,16)]
+        pors = [(9,13),(8,16),(8,15),(9,14),(10,12),(7,18)]
+        words = [(4,64,s) for s in (112,128,136,140,144,148,152)]
+        words += [(16,32,s) for s in (320,335,344,350,354,356,359,360)]
+        expected = {
+            (scheme,16,h,d,k,a,a if scheme == "W+C_F+C" else 0,w,l,s,q)
+            for scheme, pairs in (("W+C_F+C",fors),("W+C",fors),("W+C_P+FP",pors))
+            for h in (13,14,20,22,24,26) for d in range(1,h+1) if h%d == 0
+            for k,a in pairs for w,l,s in words for q in (65536,1048576)
+        }
+        self.assertEqual(len(actual), len(unique))
+        self.assertEqual(unique, expected)
+        self.assertTrue(all(p["q_s"] == (65536,1048576)[i%2] for i,p in enumerate(actual)))
+
     def test_partition_coverage(self):
-        case = {"scheme":"W+C_F+C","n":16,"h":13,"d":1,"k":10,"a":16,
-                "z":16,"w":16,"l":32,"S_wn":[335,336],"q_s":65536}
+        case = {"scheme":"W+C_F+C","n":16,"h":14,"d":1,"k":9,"a":17,
+                "z":17,"w":4,"l":64,"S_wn":[135,136],"q_s":65536}
         manifest = {"schema":1,"cases":[case]}
         a = search(manifest,0,2)
         b = search(manifest,1,2)
@@ -92,8 +124,8 @@ class ModelTests(unittest.TestCase):
         self.assertFalse(b["partition"]["whole_manifest_complete"])
         self.assertEqual(a["q_verdicts"]["65536"],"INCOMPLETE")
         self.assertEqual(b["q_verdicts"]["65536"],"INCOMPLETE")
-        self.assertEqual(a["minima"]["65536"]["gas"]["tuple"][1],316)
-        self.assertEqual(b["minima"]["65536"]["gas"]["tuple"][1],315)
+        self.assertEqual(a["minima"]["65536"]["gas"]["tuple"][1],220)
+        self.assertEqual(b["minima"]["65536"]["gas"]["tuple"][1],219)
 
 
 if __name__ == "__main__":

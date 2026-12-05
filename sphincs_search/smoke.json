@@ -3,8 +3,8 @@
   "description": "Completed small Cartesian search: exact baseline shapes and nearby WOTS target sums.",
   "cases": [
     {"scheme":"W+C_F+C","n":16,"h":13,"d":1,"k":10,"a":16,"z":16,"w":16,"l":32,"S_wn":{"start":334,"stop":336,"step":1},"q_s":65536},
-    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":9,"a":13,"z":0,"w":16,"l":32,"S_wn":{"start":355,"stop":357,"step":1},"mmax":83,"q_s":65536},
-    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":8,"a":16,"z":0,"w":16,"l":32,"S_wn":{"start":353,"stop":355,"step":1},"mmax":95,"q_s":1048576},
+    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":9,"a":13,"z":0,"w":16,"l":32,"S_wn":{"start":355,"stop":357,"step":1},"q_s":65536},
+    {"scheme":"W+C_P+FP","n":16,"h":24,"d":2,"k":8,"a":16,"z":0,"w":16,"l":32,"S_wn":{"start":353,"stop":355,"step":1},"q_s":1048576},
     {"scheme":"W+C","n":16,"h":13,"d":1,"k":10,"a":16,"z":0,"w":16,"l":32,"S_wn":335,"q_s":65536}
   ]
 }

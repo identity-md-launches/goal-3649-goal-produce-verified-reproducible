@@ -1,7 +1,6 @@
-/- Draft Lean 4 arithmetic witness for the bounded search's q_s = 2^16 gas result.
-   This file is not a proof of the conditional security inequality or of the
-   inclusion-exclusion WOTS count. Those remain explicit proof obligations.
-   The Python search recomputes both before accepting the candidate. -/
+/- Track-only draft for the historical S_wn = 359 candidate.
+   Its literal full-k FORS predicate fails primary admission.
+   CanonicalWitness.lean states the arithmetic for the primary search result. -/
 import Mathlib
 
 namespace SphincsSearch
@@ -24,7 +23,7 @@ def witnessGas : Nat :=
   max (16 * witnessBytes + roundEvenMilli (36117580 + 194204 * witnessHashes))
       (40 * witnessBytes)
 
-theorem arithmeticWitness :
+theorem trackOnlyArithmeticWitness :
     witnessBytes = 3204 ∧ witnessHashes = 292 ∧
     witnessGas = 144089 ∧ witnessSigning = 9959808 ∧
     witnessSigning ≤ 10000000 ∧ witnessHashes ≤ 450 ∧
